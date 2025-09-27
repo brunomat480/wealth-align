@@ -2,6 +2,8 @@
   "extends": ["next/core-web-vitals", "next/typescript", "prettier" ],
   "rules": {
   "semi": ["error"],
-  "quotes": ["error", "single"]
+  "quotes": ["error", "single"],
+  "@typescript-eslint/no-explicit-any": "off",
+  "@typescript-eslint/no-require-imports": "off"
   }
 }

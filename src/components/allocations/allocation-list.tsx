@@ -13,7 +13,7 @@ interface AllocationListProps {
 export function AllocationList({
   allocations,
   onUpdateValue,
-  onViewHistory,
+  // onViewHistory,
   onEdit,
 }: AllocationListProps) {
   return (
@@ -23,7 +23,7 @@ export function AllocationList({
           key={allocation.id}
           allocation={allocation}
           onUpdateValue={onUpdateValue}
-          onViewHistory={() => onViewHistory(allocation)}
+          // onViewHistory={() => onViewHistory(allocation)}
           onEdit={() => onEdit(allocation)}
         />
       ))}

@@ -56,7 +56,10 @@ const config: Config = {
   				'5': 'hsl(var(--chart-5))'
   			},
         black: '#101010'
-  		}
+  		},
+      fontFamily: {
+        sans: 'var(--font-work-sans)'
+      }
   	}
   },
   plugins: [require('tailwindcss-animate')],

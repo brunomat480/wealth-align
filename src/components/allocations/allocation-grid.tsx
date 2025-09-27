@@ -1,12 +1,12 @@
 'use client';
 
+import { AllocationForm } from '@/components/allocations/allocation-form';
+import { AllocationHistory } from '@/components/allocations/allocation-history';
+import { AllocationList } from '@/components/allocations/allocation-list';
+import { AllocationTimeline } from '@/components/allocations/allocation-timeline';
 import { Card, CardContent } from '@/components/ui/card';
 import { Allocation } from '@/types/allocation';
 import { useState } from 'react';
-import { AllocationForm } from './allocation-form';
-import { AllocationHistory } from './allocation-history';
-import { AllocationList } from './allocation-list';
-import { AllocationTimeline } from './allocation-timeline';
 
 interface AllocationGridProps {
   initialAllocations: Allocation[];

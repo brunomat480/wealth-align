@@ -25,14 +25,14 @@ import { useState } from 'react';
 interface AllocationCardProps {
   allocation: Allocation;
   onUpdateValue: (id: string, value: number) => void;
-  onViewHistory: () => void;
+  // onViewHistory: () => void;
   onEdit: () => void;
 }
 
 export function AllocationCard({
   allocation,
   onUpdateValue,
-  onViewHistory,
+  // onViewHistory,
   onEdit,
 }: AllocationCardProps) {
   const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
