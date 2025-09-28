@@ -1,12 +1,6 @@
 'use client';
 
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import { SelectClient } from '@/components/global/select-client';
 
 export interface Client {
   id: string;
@@ -15,7 +9,7 @@ export interface Client {
   growthPercentage: number;
 }
 
-export interface ClientHeaderProps {
+interface ClientHeaderProps {
   clients: Client[];
   selectedClientId: string;
   onClientChange: (clientId: string) => void;
@@ -64,32 +58,23 @@ export function ClientHeader({
       <div className="flex items-start justify-between">
         <div>
           <div className="mb-2">
-            <Select value={selectedClientId} onValueChange={onClientChange}>
-              <SelectTrigger className="h-auto w-64 rounded-[32px] border border-gray-100 py-1 text-2xl font-medium text-gray-100 [&>svg]:size-8">
-                <SelectValue>
-                  <span className="text-2xl">{selectedClient.name}</span>
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent>
-                {clients.map((client) => (
-                  <SelectItem key={client.id} value={client.id}>
-                    {client.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <SelectClient
+              clients={clients}
+              onClientChange={onClientChange}
+              selectedClientId={selectedClientId}
+            />
           </div>
 
           <div className="mt-6 space-y-1">
-            <div className="text-sm text-gray-500">
+            <div className="select-none text-sm text-gray-500">
               Patrimônio Líquido Total
             </div>
             <div className="relative flex items-baseline">
-              <span className="text-3xl font-bold text-gray-100">
+              <span className="select-none text-3xl font-bold text-gray-100">
                 {formatCurrency(selectedClient.totalPatrimony)}
               </span>
 
-              <span className="absolute -bottom-2 -right-6 rounded-full text-sm font-semibold text-blue-400">
+              <span className="absolute -bottom-3 -right-6 select-none rounded-full text-sm font-semibold text-blue-400">
                 +{selectedClient.growthPercentage.toFixed(2)}%
               </span>
             </div>
