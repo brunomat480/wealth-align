@@ -13,7 +13,7 @@ export function Navbar() {
           <div className="mt-4 flex space-x-8">
             <Link
               data-selected={pathname === '/'}
-              href="#"
+              href="/"
               className="font-normal text-gray-300 hover:text-gray-600 hover:underline data-[selected=true]:text-gray-600 data-[selected=true]:underline"
             >
               Alocações

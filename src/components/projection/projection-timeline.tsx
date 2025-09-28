@@ -1,105 +1,151 @@
 'use client';
 
-// interface ProjectionTimelineProps {
-//   lifeStatus: LifeStatus;
-// }
+export function ProjectionTimeline() {
+  const timelineData = {
+    salary: [
+      { year: 2025, age: 45, label: 'CLT: R$ 15.000', value: 'R$ 15.000' },
+      {
+        year: 2030,
+        age: 50,
+        label: 'CLT: R$ 15.000\nAutônomo: R$ 5.000',
+        value: 'R$ 20.000',
+      },
+      { year: 2035, age: 55, label: 'Autônomo: R$ 35.000', value: 'R$ 35.000' },
+      { year: 2045, age: 65, label: 'Aposentadoria', value: '' },
+    ],
+    costOfLiving: [
+      { year: 2025, age: 45, value: 'R$ 8.000' },
+      { year: 2030, age: 50, value: 'R$ 12.000' },
+      { year: 2035, age: 55, value: 'R$ 20.000' },
+      { year: 2045, age: 65, value: 'R$ 10.000' },
+      { year: 2055, age: 75, value: 'R$ 15.000' },
+    ],
+  };
 
-export function ProjectionTimeline(
-  {
-    // lifeStatus
-  }
-) {
+  const years = [2025, 2030, 2035, 2040, 2045, 2050, 2055, 2060];
+  const ages = [45, 50, 55, 60, 65, 70, 75, 80];
+
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-6">
-      <h3 className="mb-4 font-semibold text-gray-900">Timeline</h3>
+    <div className="w-full p-8 text-white">
+      <h1 className="mb-8 text-2xl font-normal text-green-400">Timeline</h1>
 
-      {/* Eventos da Timeline */}
-      <div className="mb-6 space-y-4">
-        <div className="flex items-start space-x-3">
-          <div className="flex flex-col items-center">
-            <div className="h-3 w-3 rounded-full bg-blue-500"></div>
-            <div className="mt-1 h-12 w-0.5 bg-gray-300"></div>
+      <div className="space-y-12">
+        <div className="relative">
+          <div className="mb-4 flex justify-start space-x-8">
+            {timelineData.salary.map((item, index) => (
+              <div key={index} className="relative">
+                <div className="whitespace-pre-line text-sm leading-tight text-green-400">
+                  {item.label}
+                </div>
+              </div>
+            ))}
           </div>
-          <div>
-            <div className="font-medium">CLT: R$ 15.000</div>
-            <div className="font-medium">Autônomo: R$ 5.000</div>
-            <div className="text-sm text-gray-500">2025 • 45 anos</div>
-          </div>
-        </div>
 
-        <div className="flex items-start space-x-3">
-          <div className="flex flex-col items-center">
-            <div className="h-3 w-3 rounded-full bg-blue-500"></div>
-            <div className="mt-1 h-12 w-0.5 bg-gray-300"></div>
-          </div>
-          <div>
-            <div className="font-medium">Autônomo: R$ 35.000</div>
-            <div className="text-sm text-gray-500">2030 • 50 anos</div>
-          </div>
-        </div>
+          <div className="mb-2 flex items-center">
+            <span className="mr-4 w-16 text-sm text-green-400">Salário</span>
+            <div className="relative flex-1">
+              <div className="absolute left-0 right-0 top-1/2 h-0.5 bg-gray-600"></div>
 
-        <div className="flex items-start space-x-3">
-          <div className="mt-1 h-3 w-3 rounded-full bg-blue-500"></div>
-          <div>
-            <div className="font-medium">Aposentadoria</div>
-            <div className="text-sm text-gray-500">2045 • 65 anos</div>
-          </div>
-        </div>
-      </div>
+              {years.map((year, index) => (
+                <div
+                  key={year}
+                  className="absolute top-1/2"
+                  style={{ left: `${(index / (years.length - 1)) * 100}%` }}
+                >
+                  <div className="-mt-1.5 h-3 w-0.5 bg-gray-400"></div>
+                </div>
+              ))}
 
-      {/* Tabela de Salário e Idades - EXATAMENTE como na imagem */}
-      <div>
-        <h4 className="mb-3 font-medium text-gray-900">Salário</h4>
-
-        {/* Linha de Anos */}
-        <div className="mb-2 grid grid-cols-9 gap-1 text-sm">
-          <div className="font-medium text-gray-600">Ano</div>
-          <div className="text-center">2025</div>
-          <div className="text-center">2030</div>
-          <div className="text-center">2035</div>
-          <div className="text-center">2040</div>
-          <div className="text-center">2045</div>
-          <div className="text-center">2050</div>
-          <div className="text-center">2055</div>
-          <div className="text-center">2060</div>
-        </div>
-
-        {/* Linha de Idades */}
-        <div className="mb-4 grid grid-cols-9 gap-1 border-b pb-3 text-sm">
-          <div className="font-medium text-gray-600">Idade</div>
-          <div className="text-center">45</div>
-          <div className="text-center">50</div>
-          <div className="text-center">55</div>
-          <div className="text-center">60</div>
-          <div className="text-center">65</div>
-          <div className="text-center">70</div>
-          <div className="text-center">75</div>
-          <div className="text-center">80</div>
-        </div>
-
-        {/* Custo de Vida */}
-        <div>
-          <h4 className="mb-2 font-medium text-gray-900">Custo de vida</h4>
-          <div className="space-y-2">
-            <div className="flex justify-between text-sm">
-              <span className="font-medium">R$ 8.000</span>
-              <span className="text-gray-500">2025-2030</span>
+              {timelineData.salary.map((item, index) => {
+                const yearIndex = years.indexOf(item.year);
+                return (
+                  <div
+                    key={index}
+                    className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 transform"
+                    style={{
+                      left: `${(yearIndex / (years.length - 1)) * 100}%`,
+                    }}
+                  >
+                    <div className="h-3 w-3 rounded-full bg-green-400"></div>
+                  </div>
+                );
+              })}
             </div>
-            <div className="flex justify-between text-sm">
-              <span className="font-medium">R$ 12.000</span>
-              <span className="text-gray-500">2030-2035</span>
+          </div>
+        </div>
+
+        <div className="flex">
+          <div className="w-16"></div>
+          <div className="relative flex-1">
+            {years.map((year, index) => (
+              <div
+                key={year}
+                className="absolute -translate-x-1/2 transform"
+                style={{ left: `${(index / (years.length - 1)) * 100}%` }}
+              >
+                <div className="text-sm font-medium text-white">{year}</div>
+                <div className="text-center text-sm text-gray-400">
+                  {ages[index]}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="relative">
+          <div className="mb-2 flex items-center">
+            <span className="mr-4 w-16 text-sm text-red-400">
+              Custo de vida
+            </span>
+            <div className="relative flex-1">
+              <div className="absolute left-0 right-0 top-1/2 h-0.5 bg-gray-600"></div>
+
+              {years.map((year, index) => (
+                <div
+                  key={year}
+                  className="absolute top-1/2"
+                  style={{ left: `${(index / (years.length - 1)) * 100}%` }}
+                >
+                  <div className="-mt-1.5 h-3 w-0.5 bg-gray-400"></div>
+                </div>
+              ))}
+
+              {timelineData.costOfLiving.map((item, index) => {
+                const yearIndex = years.indexOf(item.year);
+                return (
+                  <div
+                    key={index}
+                    className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 transform"
+                    style={{
+                      left: `${(yearIndex / (years.length - 1)) * 100}%`,
+                    }}
+                  >
+                    <div className="h-3 w-3 rounded-full bg-red-400"></div>
+                  </div>
+                );
+              })}
             </div>
-            <div className="flex justify-between text-sm">
-              <span className="font-medium">R$ 20.000</span>
-              <span className="text-gray-500">2035-2040</span>
-            </div>
-            <div className="flex justify-between text-sm">
-              <span className="font-medium">R$ 10.000</span>
-              <span className="text-gray-500">2040-2045</span>
-            </div>
-            <div className="flex justify-between text-sm">
-              <span className="font-medium">R$ 15.000</span>
-              <span className="text-gray-500">2045+</span>
+          </div>
+
+          <div className="mt-4 flex">
+            <div className="w-16"></div>
+            <div className="relative flex-1">
+              {timelineData.costOfLiving.map((item, index) => {
+                const yearIndex = years.indexOf(item.year);
+                return (
+                  <div
+                    key={index}
+                    className="absolute -translate-x-1/2 transform"
+                    style={{
+                      left: `${(yearIndex / (years.length - 1)) * 100}%`,
+                    }}
+                  >
+                    <div className="text-sm font-medium text-red-400">
+                      {item.value}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

@@ -1,11 +1,14 @@
 'use client';
 
 import { ProjectionCarousel } from '@/components/projection/projection-carousel';
-import { LifeStatus, ViewMode } from '@/types/projection';
+import { ProjectionTimeline } from '@/components/projection/projection-timeline';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { ArrowDown, ArrowUp, MoreHorizontal, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { ProjectionChart } from './projection-chart';
 import { ClientHeader, mockClients } from './projection-header';
-import { ProjectionTimeline } from './projection-timeline';
 
 // interface ProjectionDashboardProps {
 //   // initialData: ProjectionData[];
@@ -16,11 +19,11 @@ export function ProjectionDashboard(
     // initialData
   }
 ) {
-  const [lifeStatus, setLifeStatus] = useState<LifeStatus>('alive');
-  const [viewMode, setViewMode] = useState<ViewMode>('chart');
-  const [activeTab, setActiveTab] = useState<
-    'plano-original' | 'situacao-atual'
-  >('plano-original');
+  // const [lifeStatus, setLifeStatus] = useState<LifeStatus>('alive');
+  // const [viewMode, setViewMode] = useState<ViewMode>('chart');
+  // const [activeTab, setActiveTab] = useState<
+  //   'plano-original' | 'situacao-atual'
+  // >('plano-original');
   const [selectedClientId, setSelectedClientId] = useState('1');
 
   // const simulations: Simulation[] = [
@@ -62,154 +65,278 @@ export function ProjectionDashboard(
           <ProjectionCarousel />
         </div>
 
-        <div className="mb-6 flex space-x-4">
-          <button
-            className={`rounded-t-lg px-4 py-2 font-medium ${
-              activeTab === 'plano-original'
-                ? 'border-l border-r border-t border-gray-200 bg-white text-blue-600'
-                : 'text-gray-500 hover:text-gray-700'
-            }`}
-            onClick={() => setActiveTab('plano-original')}
-          >
-            Plano Original
-          </button>
-          <button
-            className={`rounded-t-lg px-4 py-2 font-medium ${
-              activeTab === 'situacao-atual'
-                ? 'border-l border-r border-t border-gray-200 bg-white text-blue-600'
-                : 'text-gray-500 hover:text-gray-700'
-            }`}
-            onClick={() => setActiveTab('situacao-atual')}
-          >
-            Situação atual 05/2025
-          </button>
+        <div className="p-6">
+          <div className="lg:col-span-3">
+            <div className="flex items-center">
+              <ProjectionChart
+              // data={currentSimulation?.data || initialData}
+              // viewMode={viewMode}
+              // lifeStatus={lifeStatus}
+              />
+              <div className="space-y-6">
+                <Card className="w-[350px] min-w-80 rounded-[32px] border-0 border-blue-200 bg-neutral-900 shadow-lg">
+                  <CardHeader className="pb-3">
+                    <CardTitle className="flex items-center gap-2 text-lg font-semibold">
+                      <Badge
+                        variant="outline"
+                        className="border-0 border-blue-200 bg-green-800 text-green-500"
+                      >
+                        Sugestão
+                      </Badge>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="pt-0">
+                    <div className="space-y-2">
+                      <p className="text-sm text-gray-200">
+                        Economize R$ 4.110 por 24 meses para voltar ao plano
+                        original
+                      </p>
+
+                      <div className="flex justify-end">
+                        <Button className="rounded-[45px] bg-neutral-700 text-gray-500 hover:bg-neutral-600">
+                          Aceitar
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card className="w-[350px] min-w-80 rounded-[32px] border-0 border-blue-200 bg-neutral-900 shadow-lg">
+                  <CardHeader className="pb-3">
+                    <CardTitle className="flex items-center gap-2 text-lg font-semibold">
+                      <Badge
+                        variant="outline"
+                        className="border-0 border-blue-200 bg-green-800 text-green-500"
+                      >
+                        Sugestão
+                      </Badge>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="pt-0">
+                    <div className="space-y-2">
+                      <p className="text-sm text-gray-200">
+                        Adie sua aposentadoria em 2 anos para voltar ao plano
+                        original
+                      </p>
+
+                      <div className="flex justify-end">
+                        <Button className="rounded-[45px] bg-neutral-700 text-gray-500 hover:bg-neutral-600">
+                          Aceitar
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <Button
+                variant="outline"
+                className="flex items-center gap-2 border-blue-500 bg-transparent text-blue-400 hover:bg-transparent hover:text-blue-400"
+              >
+                <div className="h-3 w-3 rounded-full bg-blue-500"></div>
+                Plano Original
+                <MoreHorizontal className="h-4 w-4" />
+              </Button>
+
+              <Button
+                variant="outline"
+                className="flex items-center gap-2 border-green-500 bg-transparent text-green-400 hover:bg-transparent hover:text-green-400"
+              >
+                <div className="h-3 w-3 rounded-full bg-green-500"></div>
+                Situação atual 05/2025
+                <MoreHorizontal className="h-4 w-4" />
+              </Button>
+
+              <Button
+                variant="outline"
+                className="flex items-center gap-2 border-orange-500 bg-transparent text-orange-400 hover:bg-transparent hover:text-orange-400"
+              >
+                <div className="h-3 w-3 rounded-full bg-orange-500"></div>
+                Realizado
+              </Button>
+
+              <Button
+                variant="ghost"
+                className="flex items-center gap-2 bg-transparent text-muted-foreground hover:bg-transparent hover:text-muted-foreground"
+              >
+                <Plus className="h-4 w-4" />
+                Adicionar Simulação
+              </Button>
+            </div>
+          </div>
         </div>
 
-        <div className="rounded-lg border border-gray-200 bg-white">
-          <div className="flex items-center space-x-4 border-b border-gray-200 p-6">
-            <span className="text-sm font-medium">Status:</span>
-            <label className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                checked={lifeStatus === 'dead'}
-                onChange={(e) =>
-                  setLifeStatus(e.target.checked ? 'dead' : 'alive')
-                }
-                className="rounded border-gray-300"
-              />
-              <span className="text-sm">Morto</span>
-            </label>
-            <label className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                checked={lifeStatus === 'invalid'}
-                onChange={(e) =>
-                  setLifeStatus(e.target.checked ? 'invalid' : 'alive')
-                }
-                className="rounded border-gray-300"
-              />
-              <span className="text-sm">Inválido</span>
-            </label>
+        <ProjectionTimeline />
+
+        <div className="mt-6">
+          <div className="flex items-center justify-between">
+            <span className="text-2xl font-normal text-green-400">
+              Movimentação
+            </span>
+
+            <div className="space-x-2">
+              <Button className="rounded-[47px] bg-neutral-800 text-neutral-500 hover:bg-gray-100">
+                Financeiras
+              </Button>
+
+              <Button className="rounded-[47px] bg-gray-100 text-neutral-500 hover:bg-gray-100">
+                Financeiras
+              </Button>
+            </div>
           </div>
 
-          <div className="p-6">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-4">
-              <div className="lg:col-span-3">
-                <ProjectionChart
-                  // data={currentSimulation?.data || initialData}
-                  viewMode={viewMode}
-                  // lifeStatus={lifeStatus}
-                />
+          <div className="mt-4 flex gap-4">
+            <div className="w-full space-y-4">
+              <Card className="rounded-[15px] border-green-500">
+                <CardContent className="rounded-[15px] bg-stone-900 px-10 py-6">
+                  <CardHeader className="p-0">
+                    <CardTitle className="text-2xl font-medium text-gray-300">
+                      Herança
+                    </CardTitle>
+                  </CardHeader>
 
-                <div className="mt-6 flex justify-center space-x-3">
-                  <button
-                    className={`rounded-lg border px-4 py-2 text-sm ${
-                      viewMode === 'details'
-                        ? 'border-blue-300 bg-blue-100 text-blue-700'
-                        : 'border-gray-300 bg-gray-100 text-gray-700'
-                    }`}
-                    onClick={() => setViewMode('details')}
-                  >
-                    Ver com detalhes
-                  </button>
-                  <button
-                    className={`rounded-lg border px-4 py-2 text-sm ${
-                      viewMode === 'table'
-                        ? 'border-blue-300 bg-blue-100 text-blue-700'
-                        : 'border-gray-300 bg-gray-100 text-gray-700'
-                    }`}
-                    onClick={() => setViewMode('table')}
-                  >
-                    Ver como Tabela
-                  </button>
-                </div>
+                  <div className="flex items-end justify-between">
+                    <ul className="mt-3">
+                      <li className="text-sm font-bold text-gray-500">
+                        09/07/23 - 22/07/23
+                      </li>
+                      <li className="text-sm font-medium text-gray-500">
+                        Frequência: Única
+                      </li>
+                      <li className="text-sm font-bold text-gray-500">
+                        Crédito
+                      </li>
+                    </ul>
 
-                <div className="mt-8">
-                  <ProjectionTimeline
-                  // lifeStatus={lifeStatus}
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-6">
-                <div className="rounded-lg border border-blue-200 bg-blue-50 p-4">
-                  <div className="text-sm font-medium text-blue-800">
-                    R$ 2.679.930,00
+                    <span className="flex items-center gap-3 text-xl font-bold text-green-600">
+                      <ArrowUp className="size-6" />
+                      R$ 220.000
+                    </span>
                   </div>
-                  <div className="text-2xl font-bold text-blue-900">2025</div>
-                  <div className="text-sm text-blue-700">45 anos</div>
-                </div>
+                </CardContent>
+              </Card>
 
-                <div className="rounded-lg border border-green-200 bg-green-50 p-4">
-                  <div className="text-sm font-medium text-green-800">
-                    R$ 3.173.960,00 +18,37%
+              <Card className="rounded-[15px] border-green-500">
+                <CardContent className="rounded-[15px] bg-stone-900 px-10 py-6">
+                  <CardHeader className="p-0">
+                    <CardTitle className="text-2xl font-medium text-gray-300">
+                      Comissão
+                    </CardTitle>
+                  </CardHeader>
+
+                  <div className="flex items-end justify-between">
+                    <ul className="mt-3">
+                      <li className="text-sm font-bold text-gray-500">
+                        09/07/23 - 22/07/23
+                      </li>
+                      <li className="text-sm font-medium text-gray-500">
+                        Frequência: Anual
+                      </li>
+                      <li className="text-sm font-bold text-gray-500">
+                        Crédito
+                      </li>
+                    </ul>
+
+                    <span className="flex items-center gap-3 text-xl font-bold text-green-600">
+                      <ArrowUp className="size-6" />
+                      R$ 500.000
+                    </span>
                   </div>
-                  <div className="text-2xl font-bold text-green-900">2035</div>
-                  <div className="text-sm text-green-700">55 anos</div>
-                </div>
+                </CardContent>
+              </Card>
+            </div>
 
-                <div className="rounded-lg border border-orange-200 bg-orange-50 p-4">
-                  <div className="text-sm font-medium text-orange-800">
-                    R$ 4.500.000,00 +10,30%
+            <div className="w-full">
+              <Card className="rounded-[15px] border-green-500">
+                <CardContent className="rounded-[15px] bg-stone-900 px-10 py-6">
+                  <CardHeader className="p-0">
+                    <CardTitle className="text-2xl font-medium text-gray-300">
+                      Custo do filho
+                    </CardTitle>
+                  </CardHeader>
+
+                  <div className="flex items-end justify-between">
+                    <ul className="mt-3">
+                      <li className="text-sm font-bold text-gray-500">
+                        09/07/23 - 22/07/43
+                      </li>
+                      <li className="text-sm font-medium text-gray-500">
+                        Frequência: Mensal
+                      </li>
+                      <li className="text-sm font-bold text-gray-500">
+                        Dependente
+                      </li>
+                    </ul>
+
+                    <span className="flex items-center gap-3 text-xl font-bold text-red-400">
+                      <ArrowDown className="size-6" />
+                      R$ 1.500
+                    </span>
                   </div>
-                  <div className="text-2xl font-bold text-orange-900">2045</div>
-                  <div className="text-sm text-orange-700">65 anos</div>
-                </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
 
-                <div className="space-y-4">
-                  <div className="rounded-lg border border-orange-200 bg-orange-50 p-4">
-                    <div className="text-sm font-medium text-orange-800">
-                      Sugestão
-                    </div>
-                    <div className="mt-1 text-xs text-orange-700">
-                      Economize R$ 4.110 por 24 meses para voltar ao plano
-                      original
-                    </div>
-                    <button className="mt-2 rounded border border-orange-300 bg-orange-100 px-3 py-1 text-xs text-orange-700">
-                      Acertar
-                    </button>
+          <div className="mt-6">
+            <span className="text-2xl font-normal text-green-400">Seguros</span>
+            <div className="mt-4 flex gap-4">
+              <Card className="w-full rounded-[15px] border-green-500">
+                <CardContent className="rounded-[15px] bg-stone-900 px-10 py-6">
+                  <CardHeader className="p-0">
+                    <CardTitle className="text-2xl font-medium text-gray-300">
+                      Herança
+                    </CardTitle>
+                  </CardHeader>
+
+                  <div className="flex items-end justify-between">
+                    <ul className="mt-3">
+                      <li className="text-sm font-bold text-gray-500">
+                        09/07/23 - 22/07/23
+                      </li>
+                      <li className="text-sm font-medium text-gray-500">
+                        Frequência: Única
+                      </li>
+                      <li className="text-sm font-bold text-gray-500">
+                        Crédito
+                      </li>
+                    </ul>
+
+                    <span className="flex items-center gap-3 text-xl font-bold text-purple-600">
+                      R$ 220.000
+                    </span>
                   </div>
+                </CardContent>
+              </Card>
 
-                  <div className="rounded-lg border border-orange-200 bg-orange-50 p-4">
-                    <div className="text-sm font-medium text-orange-800">
-                      Sugestão
-                    </div>
-                    <div className="mt-1 text-xs text-orange-700">
-                      Adie sua aposentadoria em 2 anos para voltar ao plano
-                      original
-                    </div>
-                    <button className="mt-2 rounded border border-orange-300 bg-orange-100 px-3 py-1 text-xs text-orange-700">
-                      Acertar
-                    </button>
+              <Card className="w-full rounded-[15px] border-green-500">
+                <CardContent className="rounded-[15px] bg-stone-900 px-10 py-6">
+                  <CardHeader className="p-0">
+                    <CardTitle className="text-2xl font-medium text-gray-300">
+                      Comissão
+                    </CardTitle>
+                  </CardHeader>
+
+                  <div className="flex items-end justify-between">
+                    <ul className="mt-3">
+                      <li className="text-sm font-bold text-gray-500">
+                        09/07/23 - 22/07/23
+                      </li>
+                      <li className="text-sm font-medium text-gray-500">
+                        Frequência: Anual
+                      </li>
+                      <li className="text-sm font-bold text-gray-500">
+                        Crédito
+                      </li>
+                    </ul>
+
+                    <span className="flex items-center gap-3 text-xl font-bold text-purple-600">
+                      R$ 500.000
+                    </span>
                   </div>
-                </div>
-
-                <div className="text-center">
-                  <button className="rounded border border-gray-300 bg-gray-100 px-4 py-2 text-sm text-gray-700 hover:bg-gray-200">
-                    + Adicionar Simulação
-                  </button>
-                </div>
-              </div>
+                </CardContent>
+              </Card>
             </div>
           </div>
         </div>
